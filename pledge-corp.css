@@ -25,6 +25,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
 button{font:inherit;color:inherit}
+b,strong{font-weight:500}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 
 /* header — transparent over hero, solid after */
@@ -86,9 +87,9 @@ button{font:inherit;color:inherit}
 .dv-phone img{width:100%;aspect-ratio:9/19;object-fit:cover;border-radius:clamp(14px,2vw,28px)}
 .dv-card{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
 .dv-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
-.dv-card p{padding:10px 4px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#fff}
+.dv-card p{padding:10px 4px 2px;display:flex;flex-direction:column;gap:2px;color:#fff}
 .dv-card b{font-size:var(--t-xs);font-weight:500;letter-spacing:.04em}
-.dv-card span{font-size:var(--t-xs);color:rgba(255,255,255,.55)}
+.dv-card span{font-size:var(--t-xs);white-space:nowrap;color:rgba(255,255,255,.55)}
 .dv-ui{background:rgba(18,18,24,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 18px 16px;color:#fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
 .ui-k{font-size:var(--t-xs);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .ui-v{margin-top:6px;font-size:var(--t-h4);font-weight:500;letter-spacing:-0.03em}
