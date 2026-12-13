@@ -106,7 +106,12 @@ window.PLEDGE_I18N = {
     "f_v1": "주식회사 플렛지 (구 위치컴퍼니) · 데이원드림 계열사",
     "f_k2": "주소",
     "f_v2": "서울특별시 강남구 봉은사로67길 40, 2F",
-    "f_k3": "문의"
+    "f_k3": "문의",
+    "f_k4": "대표",
+    "f_v4": "이민준",
+    "f_k5": "사업자등록번호",
+    "f_k6": "정책",
+    "f_privacy": "개인정보 처리방침"
   },
   "en": {
     "gt2": "Same design as an avatar item, with purchase",
@@ -214,6 +219,11 @@ window.PLEDGE_I18N = {
     "f_v1": "Pledge Inc. (formerly WITCH Company) · A DayOneDream company",
     "f_k2": "Address",
     "f_v2": "2F, 40 Bongeunsa-ro 67-gil, Gangnam-gu, Seoul",
-    "f_k3": "Contact"
+    "f_k3": "Contact",
+    "f_k4": "CEO",
+    "f_v4": "Min Joon Lee",
+    "f_k5": "Business Reg. No.",
+    "f_k6": "Policy",
+    "f_privacy": "Privacy Policy"
   }
 };
