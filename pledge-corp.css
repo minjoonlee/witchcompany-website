@@ -310,7 +310,7 @@ a.card:hover img{transform:scale(1.05)}
 .ft-top nav a:hover{opacity:.6}
 .ft dl{margin-top:26px;display:flex;flex-direction:column;gap:6px}
 .ft dl>div{display:flex;gap:16px}
-.ft dt{min-width:44px;color:rgba(255,255,255,.35)}
+.ft dt{flex:0 0 116px;color:rgba(255,255,255,.35)}
 .ft dd a{color:#fff}
 .ft .copy{margin-top:28px;font-size:12px;color:rgba(255,255,255,.35)}
 
@@ -356,6 +356,7 @@ a.card:hover img{transform:scale(1.05)}
   .gallery .g1{grid-row:auto}
   .gallery .g1 img{aspect-ratio:16/9}
   .ft dl>div{flex-direction:column;gap:0}
+  .ft dt{flex:none}
 }
 /* mobile compaction */
 @media (max-width:640px){
