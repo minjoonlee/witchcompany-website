@@ -48,19 +48,19 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
-  // structure map: IP → technology → audience (horizontal on desktop, vertical layers on mobile)
+  // structure map: client → practice (AX/DX/BX) → outcome (horizontal on desktop, vertical layers on mobile)
   (function () {
     var map = document.getElementById("map");
     if (!map) return;
     var svg = map.querySelector(".map-lines");
-    var EDGES = [["ip","ai"],["ip","mv"],["ip","bc"],["ai","u10"],["ai","u20"],["mv","u10"],["mv","u30"],["bc","u30"],["bc","u40"]];
+    var EDGES = [["ip","ax"],["ip","dx"],["ip","bx"],["ax","u10"],["ax","u20"],["dx","u20"],["dx","u30"],["bx","u30"],["bx","u40"]];
     var NS = "http://www.w3.org/2000/svg";
     function node(id) { return map.querySelector('[data-id="' + id + '"]'); }
     function draw() {
       svg.textContent = "";
       if (getComputedStyle(svg).display === "none") return;
       var m = map.getBoundingClientRect();
-      var vertical = Math.abs(node("ai").getBoundingClientRect().top - node("mv").getBoundingClientRect().top) < 4;
+      var vertical = Math.abs(node("ax").getBoundingClientRect().top - node("dx").getBoundingClientRect().top) < 4;
       EDGES.forEach(function (e) {
         var a = node(e[0]).getBoundingClientRect(), b = node(e[1]).getBoundingClientRect(), d;
         if (vertical) {
@@ -117,7 +117,7 @@
       cap.appendChild(document.createTextNode((isTech ? " → " : " ← ") + peers.join(" · ")));
       if (small) { cap.appendChild(document.createElement("br")); cap.appendChild(document.createTextNode(small.textContent)); }
     }
-    var order = ["ai", "mv", "bc"], idx = 0, timer = null, touched = false;
+    var order = ["ax", "dx", "bx"], idx = 0, timer = null, touched = false;
     function cycle() { activate(order[idx++ % order.length]); }
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still && "IntersectionObserver" in window) {
@@ -140,7 +140,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     window.addEventListener("load", draw);
     draw();
-    if (!current) activate("ai");
+    if (!current) activate("ax");
   })();
 
   // reveal: only below-the-fold elements are hidden, and only once JS runs
