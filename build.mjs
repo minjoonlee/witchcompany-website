@@ -274,8 +274,8 @@ function companyPage() {
   ];
   const practices = [
     ["AX", "AI 전환", "AI Transformation", "AI 에이전트를 사내 업무에 연결하고, 대본부터 영상까지 생성 모델을 하나의 제작 흐름으로 묶습니다.", "We connect AI agents to internal work and chain generative models into one production flow, from script to video."],
-    ["DX", "디지털 전환", "Digital Transformation", "매장과 상품을 커머스 · 멤버십 · 웹 3D로 옮기고, 필요한 곳에 지갑과 토큰화를 적용합니다.", "We move stores and products into commerce, membership and web 3D, and apply wallets and tokenization where they are needed."],
-    ["BX", "브랜드 경험", "Brand Experience", "굿즈 기획과 생산, 팝업스토어, 웹 3D 쇼룸을 하나의 경험으로 설계합니다.", "We design merchandise planning and production, pop-up stores and web 3D showrooms as one experience."],
+    ["DX", "디지털 전환", "Digital Transformation", "매장과 상품, 팬 공간을 웹 3D · 커머스 · 멤버십으로 옮깁니다.", "We move stores, products and fan spaces into web 3D, commerce and membership."],
+    ["BX", "블록체인 경험", "Blockchain Experience", "IP의 현금흐름을 토큰으로 발행하고 지갑, 정산, 상환까지 온체인으로 처리합니다.", "We issue the cash flows of IP as tokens and handle wallets, settlement and redemption onchain."],
   ];
   const sec = (id, key, ko, en, inner) => `<section class="grid sec" id="${id}">
       <div class="side">${tx("h2", key, ko, en)}</div>
