@@ -597,3 +597,70 @@ html{scroll-padding-top:88px}
 .hero-view figcaption span{opacity:.85}
 @media (max-width:640px){.hero-view figcaption{padding:14px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.hero-view figcaption b{transition:none;opacity:1;transform:none}}
+
+/* ── v15 그래픽 보강 ── */
+/* 첫 화면: 영상이 화면 전체, 문장은 그 위에 */
+.hero{position:relative;padding:0;background:#0b0b0c;color:#fff;overflow:hidden;height:100svh;min-height:560px;max-height:1080px;display:flex;align-items:flex-end}
+.hero-view{position:absolute;inset:0;margin:0;aspect-ratio:auto;background:#0b0b0c;cursor:pointer}
+.hero-view figure::after{inset:0;background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.12) 34%,rgba(0,0,0,.72))}
+.hero-in{position:relative;z-index:3;width:100%;padding-bottom:clamp(72px,11vh,128px);pointer-events:none}
+.hero h1{color:#fff;font-size:clamp(34px,6.2vw,96px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 em{pointer-events:auto;color:rgba(255,255,255,.5);background-image:linear-gradient(#fff,#fff);transition:color .4s}
+.hero h1 em.on{color:#fff}
+.hero-view figcaption{left:auto;right:0;bottom:0;padding:0 var(--pad) clamp(24px,4vh,40px);text-align:right;align-items:flex-end}
+.hero-view figcaption b{display:none}
+.hero-intro{padding:clamp(56px,7vw,104px) 0 clamp(40px,5vw,72px)}
+.hero-intro .hero-foot{margin-top:0;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.hd.over{background:transparent;border-bottom-color:transparent}
+.hd.over .logo img{filter:invert(1)}
+.hd.over .logo span,.hd.over .lang-toggle button{color:rgba(255,255,255,.6)}
+.hd.over .nav>a{color:rgba(255,255,255,.85)}
+.hd.over .nav>a:hover,.hd.over .lang-toggle button[aria-pressed="true"]{color:#fff}
+.hd.over .lang-toggle{border-left-color:rgba(255,255,255,.3)}
+.hd{transition:background .3s,border-color .3s}
+
+/* 작업물 띠: 실제 결과물이 옆으로 흐른다 */
+.reel{padding:0 0 clamp(64px,8vw,120px);overflow:hidden}
+.reel-track{display:flex;width:max-content;animation:reel 70s linear infinite}
+.reel:hover .reel-track{animation-play-state:paused}
+.reel-set{display:flex;gap:clamp(10px,1.2vw,18px);padding-right:clamp(10px,1.2vw,18px)}
+.reel-set img{height:clamp(170px,25vw,360px);width:auto;aspect-ratio:auto;object-fit:cover;background:#ececea;flex:none}
+.reel-cap{margin-top:clamp(18px,2vw,28px);font-size:clamp(14px,1.1vw,16px);color:var(--sub);max-width:40em}
+@keyframes reel{to{transform:translateX(-50%)}}
+
+/* 서비스: 큰 이미지 타일 */
+.svc-list{border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.svc-list li{min-width:0}
+.svc-list a,.svc-list:hover a,.svc-list:hover a:hover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;aspect-ratio:4/3;padding:clamp(20px,2.4vw,36px);border-bottom:0;overflow:hidden;color:#fff;background:#0b0b0c;opacity:1}
+.svc-list .svc-th{display:block;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.svc-list a::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.05) 30%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.9))}
+.svc-list a>b,.svc-list a>.svc-d,.svc-list a>i{position:relative;z-index:2}
+.svc-list b{font-size:clamp(30px,4vw,60px);color:#fff}
+.svc-d strong{font-size:clamp(15px,1.3vw,18px)}
+.svc-d small{color:rgba(255,255,255,.78);font-size:clamp(14px,1.1vw,16px);max-width:32em}
+.svc-list i{position:absolute!important;top:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);text-align:right;color:#fff;font-size:14px}
+.svc-list a:hover b,.svc-list a:hover i{color:#fff}
+@media (hover:hover){.svc-list a:hover .svc-th{transform:scale(1.05)}}
+
+/* 푸터 워드마크 */
+.ft{overflow:hidden}
+.ft-mark{display:block;width:calc(100% - var(--pad)*2);max-width:1400px;margin:clamp(40px,6vw,88px) auto 0;opacity:.1}
+
+@media (max-width:860px){
+  .svc-list{grid-template-columns:1fr}
+  .svc-list a,.svc-list:hover a{aspect-ratio:4/3.4}
+  .hero-intro .hero-foot{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hero{height:88svh;min-height:520px;padding:0}
+  .hero-view{aspect-ratio:auto;margin:0}
+  .hero h1{font-size:clamp(30px,9vw,42px)}
+  .hero-in{padding-bottom:64px}
+  .hero-view figcaption{left:0;right:0;text-align:left;align-items:flex-start;padding:0 var(--pad) 20px}
+  .hd.over .nav{background:transparent}
+}
+@media (prefers-reduced-motion:reduce){
+  .reel-track{animation:none;width:auto;overflow-x:auto}
+  .reel-set[aria-hidden]{display:none}
+  .svc-list .svc-th{transition:none}
+}
