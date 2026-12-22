@@ -35,19 +35,6 @@
   });
   if (lang !== "ko") apply();
 
-  // header: transparent over the hero, solid afterwards
-  var hd = document.querySelector(".hd"), darks = document.querySelectorAll(".hero, .structure, .contact, .ft");
-  function onScroll() {
-    if (!hd) return;
-    var y = hd.offsetHeight / 2, dark = false, top = false;
-    darks.forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { dark = true; if (d.classList.contains("hero")) top = true; } });
-    hd.classList.toggle("on-dark", dark);
-    hd.classList.toggle("at-top", top);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  onScroll();
-
   // structure map: client → practice (AX/DX/BX) → outcome (horizontal on desktop, vertical layers on mobile)
   (function () {
     var map = document.getElementById("map");
@@ -143,14 +130,4 @@
     if (!current) activate("ax");
   })();
 
-  // reveal: only below-the-fold elements are hidden, and only once JS runs
-  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var vh = window.innerHeight;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll(".rv").forEach(function (el) {
-    if (el.getBoundingClientRect().top > vh * 0.9) { el.classList.add("pre"); io.observe(el); }
-  });
-  setTimeout(function () { document.querySelectorAll(".rv.pre").forEach(function (el) { el.classList.remove("pre"); }); }, 4000);
 })();

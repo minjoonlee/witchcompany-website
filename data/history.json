@@ -1,0 +1,177 @@
+[
+ {
+  "when": "2020.07",
+  "text": "위치컴퍼니 설립",
+  "en": "WITCH Company founded",
+  "sources": []
+ },
+ {
+  "when": "2022.04",
+  "text": "시드 투자 유치(파트너스인베스트먼트)",
+  "en": "Seed investment from Partners Investment",
+  "sources": [
+   {
+    "outlet": "테크M",
+    "date": "2022-04-05",
+    "url": "https://www.techm.kr/news/articleView.html?idxno=96035"
+   }
+  ]
+ },
+ {
+  "when": "2022.04",
+  "text": "이노션과 업무협약, 현대자동차 NFT 커뮤니티 운영",
+  "en": "MOU with Innocean; operated the Hyundai Motor NFT community",
+  "sources": [
+   {
+    "outlet": "테크M",
+    "date": "2022-04-26",
+    "url": "https://www.techm.kr/news/articleView.html?idxno=96784"
+   },
+   {
+    "outlet": "서울경제",
+    "date": "2022-04-25",
+    "url": "https://www.sedaily.com/NewsView/264TXE0E4W"
+   }
+  ]
+ },
+ {
+  "when": "2022.05",
+  "text": "이니스프리 버추얼 쇼룸 공개",
+  "en": "Opened the Innisfree virtual showroom",
+  "sources": [
+   {
+    "outlet": "테크M",
+    "date": "2022-05-18",
+    "url": "https://www.techm.kr/news/articleView.html?idxno=97636"
+   }
+  ]
+ },
+ {
+  "when": "2022.08",
+  "text": "현대자동차 아이오닉 6 '디지털 가라지' 오픈",
+  "en": "Opened the Hyundai IONIQ 6 Digital Garage",
+  "sources": [
+   {
+    "outlet": "테크M",
+    "date": "2022-08-31",
+    "url": "https://www.techm.kr/news/articleView.html?idxno=101089"
+   }
+  ]
+ },
+ {
+  "when": "2022.12",
+  "text": "LG유플러스와 Web3 사업개발 파트너십",
+  "en": "Web3 business development partnership with LG U+",
+  "sources": [
+   {
+    "outlet": "전자신문",
+    "date": "2022-12-30",
+    "url": "https://www.etnews.com/20221230000213"
+   }
+  ]
+ },
+ {
+  "when": "2025.11",
+  "text": "K-POP 공연 IP 기반 RWA 1호 발행(SBI Digital Markets·교보그룹·데이원드림 협력)",
+  "en": "First RWA backed by K-pop concert IP issued, with SBI Digital Markets, Kyobo Group and DayOneDream",
+  "sources": [
+   {
+    "outlet": "The Cryptonomist",
+    "date": "2025-11-27",
+    "url": "https://en.cryptonomist.ch/2025/11/27/k-pop-and-finance-the-first-institutional-rwa-linked-to-live-concerts-is-born-in-asia"
+   }
+  ]
+ },
+ {
+  "when": "2026.05",
+  "text": "BoA 공식 멤버십으로 팬 플랫폼 PLEDGE 시작",
+  "en": "Fan platform PLEDGE launched with BoA's official membership",
+  "sources": [
+   {
+    "outlet": "스타뉴스",
+    "date": "2026-05-11",
+    "url": "https://www.starnewskorea.com/star/2026/05/11/2026051113390224802"
+   }
+  ]
+ },
+ {
+  "when": "2026.05",
+  "text": "RWA 1호 상환 완료",
+  "en": "First RWA fully redeemed",
+  "sources": [
+   {
+    "outlet": "벤처스퀘어",
+    "date": "2026-05-28",
+    "url": "https://www.venturesquare.net/1086143"
+   }
+  ]
+ },
+ {
+  "when": "2026.05",
+  "text": "데이원드림 그룹 편입, 사명을 플렛지로 변경",
+  "en": "Joined DayOneDream group; renamed to Pledge",
+  "sources": [
+   {
+    "outlet": "머니투데이",
+    "date": "2026-05-28",
+    "url": "https://www.unicornfactory.co.kr/article/2026052813454114596"
+   }
+  ]
+ },
+ {
+  "when": "2026.07",
+  "text": "영상 콘텐츠 RWA '$CNTNT' 1호 출범",
+  "en": "First video content RWA, $CNTNT, launched",
+  "sources": [
+   {
+    "outlet": "TokenPost",
+    "date": "2026-07-31",
+    "url": "https://www.tokenpost.kr/news/blockchain/382964"
+   }
+  ]
+ },
+ {
+  "when": "2026.08",
+  "text": "PLEDGE 앱 출시",
+  "en": "PLEDGE app released",
+  "sources": [],
+  "status": "hold",
+  "note": "근거가 내부. 대표 확인 후 status 삭제"
+ },
+ {
+  "when": "2026.09",
+  "text": "소니움(Soneium)과 K-POP IP 온체인 파트너십 발표",
+  "en": "Announced K-pop IP onchain partnership with Soneium",
+  "sources": [
+   {
+    "outlet": "The Next Web",
+    "date": "2026-09-29",
+    "url": "https://thenextweb.com/news/soneium-dayonedream-k-pop-ip-onchain-tokenised-assets"
+   }
+  ]
+ },
+ {
+  "when": "2026.10",
+  "text": "김동현 STUNGUN 팝업스토어와 3D 가상매장 운영(대전·부산)",
+  "en": "Ran the Kim Dong-hyun STUNGUN pop-up stores and 3D virtual stores (Daejeon, Busan)",
+  "sources": [
+   {
+    "outlet": "헤럴드경제",
+    "date": "2026-10-27",
+    "url": "https://biz.heraldcorp.com/article/10915848"
+   }
+  ]
+ },
+ {
+  "when": "2026.11",
+  "text": "소니움과 K-POP IP 온체인 사업 확대",
+  "en": "Expanded K-pop IP onchain business with Soneium",
+  "sources": [
+   {
+    "outlet": "테크월드",
+    "date": "2026-11-17",
+    "url": "https://www.epnc.co.kr/news/articleView.html?idxno=409906"
+   }
+  ]
+ }
+]
