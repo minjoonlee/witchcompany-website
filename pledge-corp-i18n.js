@@ -9,7 +9,7 @@ window.PLEDGE_I18N = {
     "bc_note": "WAVIST 투자 상품은 Regulation S에 따라 미국 외 적격 투자자에게만 제공되며, 한국 거주자는 청약할 수 없습니다.",
     "md_h": "직접 만들어 운영하는 서비스",
     "md_c3": "김동현 팝업스토어 · 신세계 대전",
-    "md_more": "MD 포트폴리오 전체 보기 ↗",
+    "md_more": "MD 포트폴리오",
     "fg2": "공식 MD · 앨범 프로젝트",
     "fg3": "iOS · Android 출시 앱",
     "fg4": "IP 토큰 발행 · 상환 완료",
@@ -123,8 +123,8 @@ window.PLEDGE_I18N = {
     "mf5": "운영",
     "mf5s": "지표 · 개선",
     "md_p": "기획부터 개발, 운영까지 플렛지가 맡고 있는 서비스입니다. 기업에 제안하는 방법은 모두 여기서 먼저 검증합니다.",
-    "ct_h": "전환 과제를\n보내 주세요",
-    "ct_p": "AX · DX · BX 중 어디서 시작할지부터 함께 정리합니다."
+    "ct_h": "프로젝트 문의",
+    "ct_p": "AX · DX · BX 도입과 구축, 협업 제안은 메일로 받습니다."
   },
   "en": {
     "tw1": "Pop-up store · Shinsegae Daejeon",
@@ -135,7 +135,7 @@ window.PLEDGE_I18N = {
     "bc_note": "WAVIST investment products are offered only to eligible non-U.S. investors under Regulation S and are not available to residents of Korea.",
     "md_h": "Services we build and operate",
     "md_c3": "Kim Dong-hyun pop-up · Shinsegae Daejeon",
-    "md_more": "See the full MD portfolio ↗",
+    "md_more": "MD Portfolio",
     "fg2": "Official MD & album projects",
     "fg3": "Apps live on iOS · Android",
     "fg4": "IP tokens issued & redeemed",
@@ -249,7 +249,7 @@ window.PLEDGE_I18N = {
     "mf5": "Operation",
     "mf5s": "Metrics · improvement",
     "md_p": "Services that Pledge plans, develops and operates itself. Every method we propose to companies is proven here first.",
-    "ct_h": "Send us what\nyou need to change",
-    "ct_p": "We start by working out where to begin: AX, DX or BX."
+    "ct_h": "Project inquiries",
+    "ct_p": "For AX, DX and BX projects or partnership proposals, contact us by email."
   }
 };
