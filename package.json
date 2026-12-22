@@ -1,0 +1,14 @@
+{
+  "name": "pledge-co-kr",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:copy": "node scripts/check-copy.mjs",
+    "preview": "node build.mjs && npx --yes serve dist -l 4173"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}

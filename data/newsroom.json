@@ -1,0 +1,289 @@
+[
+ {
+  "date": "2026-11-24",
+  "outlet": "이데일리",
+  "title": "웨이비스트, 숏폼 드라마 제작비 2.5억 토큰으로 조달…콘텐츠 RWA 확대",
+  "url": "https://www.edaily.co.kr/News/Read?newsId=02965126645649000&mediaCodeNo=257",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-11-20",
+  "outlet": "블록체인투데이",
+  "title": "소니움, K콘텐츠 RWA 플랫폼 WAVIST와 K팝 IP 온체인 사업 확대",
+  "url": "https://blockchaintoday.co.kr/news/articleView.html?idxno=66895",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-11-17",
+  "outlet": "테크월드",
+  "title": "소니움-웨이비스트, K팝 IP 토큰화 사업 확대…글로벌 온체인 시장 진출",
+  "url": "https://www.epnc.co.kr/news/articleView.html?idxno=409906",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-11-17",
+  "outlet": "디지털투데이",
+  "title": "소니 블록체인 소니움, K 팝 기반 RWA 발행 본격화...데이원드림 WAVIST부터",
+  "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=716047",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "제목 표기(원칙 1)"
+ },
+ {
+  "date": "2026-11-17",
+  "outlet": "TokenPost",
+  "title": "소네이움, 서은광 콘서트 수익 담은 85만달러 K팝 IP 본드 발행",
+  "url": "https://www.tokenpost.kr/news/cryptocurrency/439684",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "제목에 아티스트명·상품 규모(원칙 4, 5)"
+ },
+ {
+  "date": "2026-11-17",
+  "outlet": "Finbold",
+  "title": "Soneium launches $850,000 K-pop IP bond backed by concert revenue at 12% APR",
+  "url": "https://finbold.com/soneium-launches-850000-k-pop-ip-bond-backed-by-concert-revenue-at-12-apr/",
+  "lang": "en",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "제목에 수익률(원칙 4)"
+ },
+ {
+  "date": "2026-11-17",
+  "outlet": "U.Today",
+  "title": "Soneium Launches $850,000 K-Pop IP Bond Backed by BTOB Concert Revenue",
+  "url": "https://u.today/soneium-launches-850000-k-pop-ip-bond-backed-by-btob-concert-revenue",
+  "lang": "en",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "제목에 아티스트명(원칙 5)"
+ },
+ {
+  "date": "2026-10-27",
+  "outlet": "헤럴드경제",
+  "title": "‘스턴건’ 김동현, 팝업스토어 연다…팬미팅도 개최",
+  "url": "https://biz.heraldcorp.com/article/10915848",
+  "lang": "ko",
+  "topic": "스토어·팬 플랫폼",
+  "status": "publish"
+ },
+ {
+  "date": "2026-10-26",
+  "outlet": "싱글리스트",
+  "title": "김동현, 대전·부산서 팝업스토어 연다…11월 6일 팬미팅 개최",
+  "url": "https://www.slist.kr/news/articleView.html?idxno=776466",
+  "lang": "ko",
+  "topic": "스토어·팬 플랫폼",
+  "status": "publish"
+ },
+ {
+  "date": "2026-09-30",
+  "outlet": "TokenPost",
+  "title": "K팝 수익권 온체인화…소니움·데이원드림 협력",
+  "url": "https://www.tokenpost.kr/news/cryptocurrency/416323",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-09-30",
+  "outlet": "Music Business Worldwide",
+  "title": "Sony-backed blockchain Soneium partners with K-pop company DayOneDream to tokenize artist IP",
+  "url": "https://www.musicbusinessworldwide.com/sony-backed-blockchain-soneium-partners-with-k-pop-company-dayonedream-to-tokenize-artist-ip/",
+  "lang": "en",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "음악 업계 주요 매체. 제목 표기(원칙 1) 때문에 보류, 대표 판단"
+ },
+ {
+  "date": "2026-09-29",
+  "outlet": "The Next Web",
+  "title": "Soneium and DayOneDream partner to bring K-pop IP onchain",
+  "url": "https://thenextweb.com/news/soneium-dayonedream-k-pop-ip-onchain-tokenised-assets",
+  "lang": "en",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-09-29",
+  "outlet": "이데일리",
+  "title": "K팝도 온체인으로…데이원드림, 소니 블록체인 손잡고 STO 글로벌 확장",
+  "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=03548966645585040",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "제목 표기(원칙 1)"
+ },
+ {
+  "date": "2026-08-06",
+  "outlet": "이데일리",
+  "title": "데이원드림 \"공연·영상·아티스트까지 토큰화…IP 자금조달 혁신\"",
+  "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03512886645544696",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-07-31",
+  "outlet": "TokenPost",
+  "title": "데이원드림 웨이비스트, 콘텐츠 RWA '$CNTNT' 1호 프로젝트 출범",
+  "url": "https://www.tokenpost.kr/news/blockchain/382964",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-07-08",
+  "outlet": "지디넷코리아",
+  "title": "K-컬처 토큰증권, 글로벌 자금 유입하려면…\"스테이블코인 결제·정산 제도 시급\"",
+  "url": "https://zdnet.co.kr/view/?no=20260708134157",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2026-05-28",
+  "outlet": "머니투데이",
+  "title": "\"K팝 IP와 팬덤·글로벌 자본 연결\"…데이원드림, 위치컴퍼니 인수",
+  "url": "https://www.unicornfactory.co.kr/article/2026052813454114596",
+  "lang": "ko",
+  "topic": "회사",
+  "status": "publish"
+ },
+ {
+  "date": "2026-05-28",
+  "outlet": "벤처스퀘어",
+  "title": "보아 팬덤 플랫폼 품은 데이원드림…‘엔터테크’ 확장 속도",
+  "url": "https://www.venturesquare.net/1086143",
+  "lang": "ko",
+  "topic": "회사",
+  "status": "publish"
+ },
+ {
+  "date": "2026-05-11",
+  "outlet": "스타뉴스",
+  "title": "보아, SM 떠나 26년만 새 행보..이름 내걸고 '점핑 보아' 1기 모집 [공식]",
+  "url": "https://www.starnewskorea.com/star/2026/05/11/2026051113390224802",
+  "lang": "ko",
+  "topic": "스토어·팬 플랫폼",
+  "status": "hold",
+  "note": "BoA 공식 멤버십 '점핑 보아 1기'·PLEDGE 1호 IP 기사. 원문 제목은 2026-12-22 확인. 제목에 아티스트명·전 소속사가 있어 게재 여부는 대표 판단"
+ },
+ {
+  "date": "2026-03-25",
+  "outlet": "GlobeNewswire",
+  "title": "IP Strategy Highlights Tokenized K-Culture IP Distribution via WAVIST on Story",
+  "url": "https://www.globenewswire.com/news-release/2026/03/25/3262482/0/en/IP-Strategy-Highlighted-Tokenized-K-Culture-IP-Distribution-via-WAVIST-on-Story.html",
+  "lang": "en",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "결정 E"
+ },
+ {
+  "date": "2026-02-05",
+  "outlet": "한국경제",
+  "title": "스토리, 웹3 엔터 위치와 전략적 파트너십 체결…K-컬처 기반 RWA 플랫폼 구축",
+  "url": "https://www.hankyung.com/article/202602055576O",
+  "lang": "ko",
+  "topic": "RWA",
+  "status": "hold",
+  "note": "결정 E"
+ },
+ {
+  "date": "2025-11-27",
+  "outlet": "The Cryptonomist",
+  "title": "K-POP and Finance: The First Institutional RWA Linked to Live Concerts is Born in Asia",
+  "url": "https://en.cryptonomist.ch/2025/11/27/k-pop-and-finance-the-first-institutional-rwa-linked-to-live-concerts-is-born-in-asia",
+  "lang": "en",
+  "topic": "RWA",
+  "status": "publish"
+ },
+ {
+  "date": "2022-12-30",
+  "outlet": "전자신문",
+  "title": "LG유플러스, 위치컴퍼니와 웹3 사업모델 발굴",
+  "url": "https://www.etnews.com/20221230000213",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ },
+ {
+  "date": "2022-12-30",
+  "outlet": "이데일리",
+  "title": "LG유플, 위치컴퍼니와 '웹3 키즈 서비스' 개발",
+  "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02348486632563768",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ },
+ {
+  "date": "2022-08-31",
+  "outlet": "테크M",
+  "title": "아이오닉 NFT 홀더 모여라...위치월드 '디지털 차고'에 시선집중",
+  "url": "https://www.techm.kr/news/articleView.html?idxno=101089",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ },
+ {
+  "date": "2022-08-30",
+  "outlet": "이코노믹리뷰",
+  "title": "위치월드, 현대차 아이오닉 디지털 가라지 오픈",
+  "url": "https://www.econovill.com/news/articleView.html?idxno=587787",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ },
+ {
+  "date": "2022-05-18",
+  "outlet": "테크M",
+  "title": "NFT 메타버스 '위치', 메타버스 활용한 이니스프리 버추얼 쇼룸 열었다",
+  "url": "https://www.techm.kr/news/articleView.html?idxno=97636",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ },
+ {
+  "date": "2022-04-26",
+  "outlet": "테크M",
+  "title": "위치컴퍼니, 이노션과 맞손...현대차 NFT 커뮤니티 키운다",
+  "url": "https://www.techm.kr/news/articleView.html?idxno=96784",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ },
+ {
+  "date": "2022-04-25",
+  "outlet": "서울경제",
+  "title": "위치컴퍼니-이노션, 업무협약 체결…\"현대차 NFT 커뮤니티 활성화\"",
+  "url": "https://www.sedaily.com/NewsView/264TXE0E4W",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ },
+ {
+  "date": "2022-04-05",
+  "outlet": "테크M",
+  "title": "NFT 메타버스 '위치컴퍼니', 파트너스인베스트먼트 투자 유치",
+  "url": "https://www.techm.kr/news/articleView.html?idxno=96035",
+  "lang": "ko",
+  "topic": "회사",
+  "era": "witch",
+  "status": "publish"
+ }
+]
