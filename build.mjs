@@ -289,8 +289,7 @@ function companyPage() {
       ${tx("h1", "co_h", "회사 소개", "Company")}
     </header>
 
-    ${sec("vision", "co_vision_k", "비전", "Vision", `<p class="draft-tag" ${t("co_vision_tag", "초안 · 확정 전 문구입니다", "Draft · not final wording")}>초안 · 확정 전 문구입니다</p>
-        ${tx("p", "co_vision", "IP가 팬을 만나고, 상품이 되고,\n자본과 연결되는 과정을 만듭니다.", "We build the path by which IP meets fans,\nbecomes products, and connects to capital.", 'class="statement"')}`)}
+    ${sec("vision", "co_vision_k", "비전", "Vision", `${tx("p", "co_vision", "IP가 팬을 만나고, 상품이 되고,\n자본과 연결되는 과정을 만듭니다.", "We build the path by which IP meets fans,\nbecomes products, and connects to capital.", 'class="statement"')}`)}
 
     <figure class="photo">
       <img src="/assets/v8/popup-real-daejeon.webp" alt="신세계 대전에서 운영한 김동현 팝업스토어 현장" width="1378" height="1032" loading="lazy">
