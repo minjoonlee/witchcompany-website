@@ -80,34 +80,12 @@
     show(0); play();
   })();
 
-  // 서비스 목록: 마우스가 있는 화면에서만 미리보기 이미지가 커서를 따라온다
+  // 헤더: 첫 화면 영상 위에서는 투명, 지나면 흰 배경
   (function () {
-    var list = document.querySelector(".svc-list");
-    if (!list || !window.matchMedia || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-    var peek = document.createElement("div"); peek.className = "svc-peek"; peek.setAttribute("aria-hidden", "true");
-    var rows = list.querySelectorAll("a"), imgs = [];
-    rows.forEach(function (a) {
-      var th = a.querySelector(".svc-th"), im = document.createElement("img");
-      im.src = th ? th.getAttribute("src") : ""; im.alt = ""; peek.appendChild(im); imgs.push(im);
-    });
-    document.body.appendChild(peek);
-    var x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-    function tick() {
-      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-      peek.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) ? requestAnimationFrame(tick) : 0;
-    }
-    list.addEventListener("mousemove", function (e) {
-      var w = peek.offsetWidth, h = peek.offsetHeight;
-      tx = Math.min(e.clientX + 28, window.innerWidth - w - 16); ty = Math.max(16, Math.min(e.clientY - h / 2, window.innerHeight - h - 16));
-      if (!peek.classList.contains("on")) { x = tx; y = ty; }
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-    rows.forEach(function (a, i) {
-      a.addEventListener("mouseenter", function () { if (window.innerWidth <= 860) return; imgs.forEach(function (im, j) { im.classList.toggle("on", j === i); }); peek.classList.add("on"); });
-    });
-    list.addEventListener("mouseleave", function () { peek.classList.remove("on"); });
-    window.addEventListener("scroll", function () { peek.classList.remove("on"); }, { passive: true });
+    var hd = document.querySelector(".hd"), hero = document.querySelector(".hero");
+    if (!hd || !hero) return;
+    function f() { hd.classList.toggle("over", window.scrollY < hero.offsetHeight - 80); }
+    window.addEventListener("scroll", f, { passive: true }); window.addEventListener("resize", f); f();
   })();
 
   // structure map: client → practice (AX/DX/BX) → outcome (horizontal on desktop, vertical layers on mobile)
