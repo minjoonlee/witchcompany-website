@@ -41,10 +41,18 @@
     if (!view || !h1) return;
     var figs = view.querySelectorAll("figure"), cur = 0, timer = null, held = false;
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var DUR = 4500;
+    var DUR = 5000;
     function show(i) {
       cur = (i + figs.length) % figs.length;
       figs.forEach(function (f, j) { f.classList.toggle("on", j === cur); });
+      figs.forEach(function (f, j) {
+        var v = f.querySelector("video"); if (!v || still) return;
+        if (j === cur) {
+          if (!v.src) { v.src = v.getAttribute("data-src"); v.addEventListener("playing", function () { v.classList.add("ready"); }, { once: true }); }
+          try { v.currentTime = 0; } catch (e) {}
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else v.pause();
+      });
       var ems = h1.querySelectorAll("em");
       ems.forEach(function (e, j) { e.classList.remove("on"); e.setAttribute("role", "button"); e.tabIndex = 0; });
       void h1.offsetWidth; // 밑줄을 0에서 다시 시작

@@ -586,3 +586,7 @@ html{scroll-padding-top:88px}
   .hero-view figure,.hero-view img,.svc-peek,.svc-list a{transition:none}
   .hero-view img{transform:none}
 }
+/* 히어로 영상: 사진 위에 얹고, 재생이 시작된 뒤에만 보인다(못 불러오면 사진 그대로) */
+.hero-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.hero-view video.ready{opacity:1}
+.hero h1 em.on{--hv-t:5s}
