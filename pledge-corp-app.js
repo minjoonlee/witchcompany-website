@@ -35,6 +35,81 @@
   });
   if (lang !== "ko") apply();
 
+  // hero: 문장의 세 구절 ↔ 실제 장면. 밑줄이 차오르는 시간이 곧 다음 장면까지 남은 시간.
+  (function () {
+    var view = document.getElementById("heroView"), h1 = document.querySelector(".hero h1");
+    if (!view || !h1) return;
+    var figs = view.querySelectorAll("figure"), cur = 0, timer = null, held = false;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var DUR = 5000;
+    function show(i) {
+      cur = (i + figs.length) % figs.length;
+      figs.forEach(function (f, j) { f.classList.toggle("on", j === cur); });
+      figs.forEach(function (f, j) {
+        var v = f.querySelector("video"); if (!v || still) return;
+        if (j === cur) {
+          if (!v.src) { v.src = v.getAttribute("data-src"); v.addEventListener("playing", function () { v.classList.add("ready"); }, { once: true }); }
+          try { v.currentTime = 0; } catch (e) {}
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else v.pause();
+      });
+      var ems = h1.querySelectorAll("em");
+      ems.forEach(function (e, j) { e.classList.remove("on"); e.setAttribute("role", "button"); e.tabIndex = 0; });
+      void h1.offsetWidth; // 밑줄을 0에서 다시 시작
+      if (ems[cur]) { ems[cur].style.setProperty("--hv-t", dur(cur) + "ms"); ems[cur].classList.add("on"); }
+    }
+    // 장면마다 길이가 다르다(data-dur). 긴 영상은 끝까지 보여 준 뒤 넘어간다.
+    function dur(i) { return +figs[i].getAttribute("data-dur") || DUR; }
+    function play() {
+      clearTimeout(timer);
+      if (still || held) return;
+      timer = setTimeout(function () { show(cur + 1); play(); }, dur(cur));
+    }
+    function pick(e) {
+      var em = e.target.closest && e.target.closest("em");
+      if (!em || !h1.contains(em)) return -1;
+      return Array.prototype.indexOf.call(h1.querySelectorAll("em"), em);
+    }
+    h1.addEventListener("mouseover", function (e) { var i = pick(e); if (i < 0) return; held = true; clearTimeout(timer); if (i !== cur) show(i); });
+    h1.addEventListener("mouseleave", function () { if (!held) return; held = false; show(cur); play(); });
+    h1.addEventListener("click", function (e) { var i = pick(e); if (i >= 0) { show(i); play(); } });
+    h1.addEventListener("keydown", function (e) { if (e.key !== "Enter" && e.key !== " ") return; var i = pick(e); if (i >= 0) { e.preventDefault(); show(i); play(); } });
+    view.addEventListener("click", function () { show(cur + 1); play(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else { show(cur); play(); } });
+    document.querySelectorAll(".lang-toggle button").forEach(function (b) { b.addEventListener("click", function () { show(cur); }); });
+    show(0); play();
+  })();
+
+  // 서비스 목록: 마우스가 있는 화면에서만 미리보기 이미지가 커서를 따라온다
+  (function () {
+    var list = document.querySelector(".svc-list");
+    if (!list || !window.matchMedia || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    var peek = document.createElement("div"); peek.className = "svc-peek"; peek.setAttribute("aria-hidden", "true");
+    var rows = list.querySelectorAll("a"), imgs = [];
+    rows.forEach(function (a) {
+      var th = a.querySelector(".svc-th"), im = document.createElement("img");
+      im.src = th ? th.getAttribute("src") : ""; im.alt = ""; peek.appendChild(im); imgs.push(im);
+    });
+    document.body.appendChild(peek);
+    var x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    function tick() {
+      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+      peek.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) ? requestAnimationFrame(tick) : 0;
+    }
+    list.addEventListener("mousemove", function (e) {
+      var w = peek.offsetWidth, h = peek.offsetHeight;
+      tx = Math.min(e.clientX + 28, window.innerWidth - w - 16); ty = Math.max(16, Math.min(e.clientY - h / 2, window.innerHeight - h - 16));
+      if (!peek.classList.contains("on")) { x = tx; y = ty; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    rows.forEach(function (a, i) {
+      a.addEventListener("mouseenter", function () { if (window.innerWidth <= 860) return; imgs.forEach(function (im, j) { im.classList.toggle("on", j === i); }); peek.classList.add("on"); });
+    });
+    list.addEventListener("mouseleave", function () { peek.classList.remove("on"); });
+    window.addEventListener("scroll", function () { peek.classList.remove("on"); }, { passive: true });
+  })();
+
   // structure map: client → practice (AX/DX/BX) → outcome (horizontal on desktop, vertical layers on mobile)
   (function () {
     var map = document.getElementById("map");
