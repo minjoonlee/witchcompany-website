@@ -589,4 +589,11 @@ html{scroll-padding-top:88px}
 /* 히어로 영상: 사진 위에 얹고, 재생이 시작된 뒤에만 보인다(못 불러오면 사진 그대로) */
 .hero-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .hero-view video.ready{opacity:1}
-.hero h1 em.on{--hv-t:5s}
+/* 히어로 장면 위에 해당 구절을 크게 얹어 문장과 장면을 잇는다 */
+.hero-view figure::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none}
+.hero-view figcaption{z-index:2;left:0;right:0;bottom:0;padding:clamp(16px,2.4vw,36px);background:none;color:#fff;display:flex;flex-direction:column;gap:6px;font-size:clamp(12px,1vw,14px)}
+.hero-view figcaption b{font-size:clamp(24px,3.6vw,56px);font-weight:600;line-height:1.15;letter-spacing:-.02em;opacity:0;transform:translateY(12px);transition:opacity .5s .15s,transform .6s .15s cubic-bezier(.2,.7,.2,1)}
+.hero-view figure.on figcaption b{opacity:1;transform:none}
+.hero-view figcaption span{opacity:.85}
+@media (max-width:640px){.hero-view figcaption{padding:14px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.hero-view figcaption b{transition:none;opacity:1;transform:none}}

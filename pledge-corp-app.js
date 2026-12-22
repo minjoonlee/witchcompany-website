@@ -56,24 +56,26 @@
       var ems = h1.querySelectorAll("em");
       ems.forEach(function (e, j) { e.classList.remove("on"); e.setAttribute("role", "button"); e.tabIndex = 0; });
       void h1.offsetWidth; // 밑줄을 0에서 다시 시작
-      if (ems[cur]) ems[cur].classList.add("on");
+      if (ems[cur]) { ems[cur].style.setProperty("--hv-t", dur(cur) + "ms"); ems[cur].classList.add("on"); }
     }
+    // 장면마다 길이가 다르다(data-dur). 긴 영상은 끝까지 보여 준 뒤 넘어간다.
+    function dur(i) { return +figs[i].getAttribute("data-dur") || DUR; }
     function play() {
-      clearInterval(timer);
+      clearTimeout(timer);
       if (still || held) return;
-      timer = setInterval(function () { show(cur + 1); }, DUR);
+      timer = setTimeout(function () { show(cur + 1); play(); }, dur(cur));
     }
     function pick(e) {
       var em = e.target.closest && e.target.closest("em");
       if (!em || !h1.contains(em)) return -1;
       return Array.prototype.indexOf.call(h1.querySelectorAll("em"), em);
     }
-    h1.addEventListener("mouseover", function (e) { var i = pick(e); if (i < 0) return; held = true; clearInterval(timer); if (i !== cur) show(i); });
-    h1.addEventListener("mouseleave", function () { held = false; play(); });
+    h1.addEventListener("mouseover", function (e) { var i = pick(e); if (i < 0) return; held = true; clearTimeout(timer); if (i !== cur) show(i); });
+    h1.addEventListener("mouseleave", function () { if (!held) return; held = false; show(cur); play(); });
     h1.addEventListener("click", function (e) { var i = pick(e); if (i >= 0) { show(i); play(); } });
     h1.addEventListener("keydown", function (e) { if (e.key !== "Enter" && e.key !== " ") return; var i = pick(e); if (i >= 0) { e.preventDefault(); show(i); play(); } });
     view.addEventListener("click", function () { show(cur + 1); play(); });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) clearInterval(timer); else play(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else { show(cur); play(); } });
     document.querySelectorAll(".lang-toggle button").forEach(function (b) { b.addEventListener("click", function () { show(cur); }); });
     show(0); play();
   })();
