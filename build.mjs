@@ -12,6 +12,23 @@ const SITE = "https://pledge.co.kr";
 const CONTACT_BIZ = "cs@pledge.co.kr";
 const CONTACT_PRESS = "cs@pledge.co.kr";
 
+// SNS 주소는 여기서만 고친다. 홈·하위 페이지 푸터와 Organization JSON-LD sameAs 에 함께 들어간다.
+const SOCIAL = [
+  { label: "PLEDGE X", url: "https://x.com/Pledge2026" },
+  { label: "PLEDGE Instagram", url: "https://www.instagram.com/pledge.fans/" },
+  { label: "WAVIST X", url: "https://x.com/wavist_io" },
+];
+const socialLinks = SOCIAL.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join("\n        ");
+
+// GA4: 환경변수 GA4_ID(측정 ID, G-로 시작)가 있을 때만 태그를 넣는다. 없으면 아무것도 출력하지 않는다.
+const GA4_ID = (process.env.GA4_ID || "").trim();
+if (GA4_ID && !/^G-[A-Z0-9]+$/.test(GA4_ID)) throw new Error(`GA4_ID 형식 오류: ${GA4_ID}`);
+const analytics = GA4_ID
+  ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA4_ID}");</script>
+`
+  : "";
+
 const TOPICS = ["회사", "RWA", "스토어·팬 플랫폼"];
 const CATEGORIES = ["사례", "사업 이야기", "회사"];
 const TOPIC_EN = { "회사": "Company", "RWA": "RWA", "스토어·팬 플랫폼": "Store · Fan platform" };
@@ -78,7 +95,22 @@ for (const p of posts) {
 }
 
 // ---------- shared layout ----------
-const homeSrc = read("index.html");
+// 공개된 글이 0개면 인사이트를 내비게이션·푸터·사이트맵·RSS 에서 숨기고 /insights 는 noindex 로 둔다. 글이 생기면 자동으로 다시 나온다.
+const hasInsights = posts.length > 0;
+function fill(src, file, marks) {
+  let s = src;
+  const put = (mark, value) => {
+    if (!s.includes(mark)) throw new Error(`${file} 에 ${mark} 자리가 없습니다`);
+    s = s.replaceAll(mark, () => value);
+  };
+  for (const [mark, value] of marks) put(mark, value);
+  return s;
+}
+const homeSrc = fill(read("index.html"), "index.html", [
+  ["<!-- build:social -->", socialLinks],
+  ['"build:social"', SOCIAL.map((s) => JSON.stringify(s.url)).join(",\n    ")],
+  ["<!-- build:analytics -->\n", analytics],
+]).replace(/[ \t]*<!-- build:insights -->([\s\S]*?)<!-- \/build:insights -->\n/g, (m, inner) => (hasInsights ? m.replace(/<!-- \/?build:insights -->/g, "") : ""));
 const orgJsonLd = (homeSrc.match(/<script type="application\/ld\+json">\s*(\{[\s\S]*?"@type": "Organization"[\s\S]*?\})\s*<\/script>/) || [])[1];
 if (!orgJsonLd) throw new Error("index.html 에서 Organization JSON-LD 를 찾지 못했습니다");
 const ORG_ID = JSON.parse(orgJsonLd)["@id"];
@@ -88,7 +120,7 @@ const NAV = [
   ["/#business", "pnav_biz", "서비스", "Services"],
   ["/#work", "pnav_work", "사례", "Work"],
   ["/newsroom", "pnav_news", "뉴스룸", "Newsroom"],
-  ["/insights", "pnav_ins", "인사이트", "Insights"],
+  ...(hasInsights ? [["/insights", "pnav_ins", "인사이트", "Insights"]] : []),
   ["/#contact", "pnav_ct", "문의", "Contact"],
 ];
 function header(current) {
@@ -111,14 +143,15 @@ function footer() {
     <div class="pf-top">
       <nav aria-label="사이트">
         <a href="/company" ${t("pnav_co", "회사", "Company")}>회사</a>
-        <a href="/newsroom" ${t("pnav_news", "뉴스룸", "Newsroom")}>뉴스룸</a>
-        <a href="/insights" ${t("pnav_ins", "인사이트", "Insights")}>인사이트</a>
+        <a href="/newsroom" ${t("pnav_news", "뉴스룸", "Newsroom")}>뉴스룸</a>${hasInsights ? `
+        <a href="/insights" ${t("pnav_ins", "인사이트", "Insights")}>인사이트</a>` : ""}
       </nav>
       <nav aria-label="서비스">
         <a href="https://pledge.im" target="_blank" rel="noopener">PLEDGE</a>
         <a href="https://store.pledge.im" target="_blank" rel="noopener">STORE</a>
         <a href="https://plaiva.ai" target="_blank" rel="noopener">PLAIVA</a>
         <a href="https://wavist.io" target="_blank" rel="noopener">WAVIST</a>
+        ${socialLinks}
         <a href="https://dayonedream.com" target="_blank" rel="noopener">DayOneDream</a>
       </nav>
     </div>
@@ -134,7 +167,7 @@ function footer() {
   </div>
 </footer>`;
 }
-function page({ url, nav, title, desc, og = "/assets/og.png", ogType = "website", lang = "ko", jsonld = [], head = "", body }) {
+function page({ url, nav, title, desc, og = "/assets/og.png", ogType = "website", lang = "ko", jsonld = [], head = "", robots = "index, follow, max-image-preview:large", body }) {
   const full = SITE + url;
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -143,7 +176,7 @@ function page({ url, nav, title, desc, og = "/assets/og.png", ogType = "website"
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${robots}">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${full}">
 <meta property="og:type" content="${ogType}">
@@ -159,11 +192,10 @@ function page({ url, nav, title, desc, og = "/assets/og.png", ogType = "website"
 <meta name="twitter:image" content="${og.startsWith("http") ? og : SITE + og}">
 <link rel="icon" href="/assets/logo-monogram-white.png">
 <link rel="apple-touch-icon" href="/assets/logo-monogram-white.png">
-<link rel="alternate" type="application/rss+xml" title="플렛지 인사이트" href="/rss.xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+${hasInsights ? '<link rel="alternate" type="application/rss+xml" title="플렛지 인사이트" href="/rss.xml">\n' : ""}<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/pledge-pages.css">
 ${jsonld.map((j) => `<script type="application/ld+json">\n${typeof j === "string" ? j : JSON.stringify(j, null, 2)}\n</script>`).join("\n")}${head}
-</head>
+${analytics}</head>
 <body>
 ${header(nav)}
 <main>
@@ -241,7 +273,17 @@ function newsroomPage() {
     title: "뉴스룸 — 플렛지 (Pledge Inc.)",
     desc: "주식회사 플렛지(구 위치컴퍼니)와 데이원드림 그룹 사업을 다룬 언론 보도 목록입니다. 날짜, 매체, 제목과 원문 링크를 제공합니다.",
     og: "/assets/og-newsroom.png",
-    jsonld: [crumbs([["플렛지", "/"], ["뉴스룸", "/newsroom"]])],
+    jsonld: [crumbs([["플렛지", "/"], ["뉴스룸", "/newsroom"]]), {
+      "@context": "https://schema.org", "@type": "ItemList",
+      "@id": SITE + "/newsroom#list", name: "플렛지 뉴스룸", numberOfItems: news.length,
+      itemListElement: news.map((n, i) => ({
+        "@type": "ListItem", position: i + 1,
+        item: {
+          "@type": "NewsArticle", headline: n.title, url: n.url, datePublished: n.date, inLanguage: n.lang,
+          publisher: { "@type": "Organization", name: n.outlet },
+        },
+      })),
+    }],
     body,
   });
 }
@@ -368,7 +410,7 @@ function insightsPage() {
     <div class="grid">
       <div class="side">
         ${filter}
-        <p class="rss"><a href="/rss.xml">RSS</a></p>
+        ${hasInsights ? '<p class="rss"><a href="/rss.xml">RSS</a></p>' : ""}
       </div>
       <div class="main" id="newsList">
       ${list}
@@ -380,6 +422,7 @@ function insightsPage() {
     title: "인사이트 — 플렛지 (Pledge Inc.)",
     desc: "플렛지가 진행한 프로젝트 사례와 사업 방식, 회사 이야기를 담당자가 직접 쓰는 블로그입니다.",
     og: "/assets/og-insights.png",
+    ...(hasInsights ? {} : { robots: "noindex, follow" }),
     jsonld: [crumbs([["플렛지", "/"], ["인사이트", "/insights"]])],
     body,
   });
@@ -439,8 +482,10 @@ function homeLatest() {
 // ---------- write ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST);
-for (const f of ["pledge-corp.css", "pledge-corp-i18n.js", "pledge-corp-app.js", "pledge-pages.css", "pledge-pages.js", "robots.txt", "404.html"]) fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
+for (const f of ["pledge-corp.css", "pledge-corp-i18n.js", "pledge-corp-app.js", "pledge-pages.css", "pledge-pages.js", "robots.txt"]) fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 fs.cpSync(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true, filter: (s) => !s.endsWith(".DS_Store") });
+
+write("404.html", fill(read("404.html"), "404.html", [["<!-- build:analytics -->\n", analytics]]));
 
 if (!homeSrc.includes("<!-- build:latest -->")) throw new Error("index.html 에 <!-- build:latest --> 자리가 없습니다");
 write("index.html", homeSrc.replace("<!-- build:latest -->", homeLatest()));
@@ -450,9 +495,9 @@ write("insights/index.html", insightsPage());
 for (const p of posts) write(`insights/${p.slug}/index.html`, postPage(p));
 write("pledge-pages-i18n.js", `// build.mjs 가 만든 파일 — 직접 고치지 않는다\nwindow.PLEDGE_PAGES_I18N = ${JSON.stringify(DICT, null, 1)};\n`);
 
-// rss.xml
+// rss.xml (글이 있을 때만)
 const rfc822 = (d) => new Date(d + "T09:00:00+09:00").toUTCString();
-write("rss.xml", `<?xml version="1.0" encoding="UTF-8"?>
+if (hasInsights) write("rss.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>플렛지 인사이트</title>
@@ -476,7 +521,7 @@ ${posts.map((p) => `  <item>
 // sitemap.xml
 const lastNews = news[0]?.date || today;
 const urls = [
-  ["/", today, "1.0"], ["/company", today, "0.8"], ["/newsroom", lastNews, "0.8"], ["/insights", posts[0]?.date || today, "0.7"],
+  ["/", today, "1.0"], ["/company", today, "0.8"], ["/newsroom", lastNews, "0.8"], ...(hasInsights ? [["/insights", posts[0].date, "0.7"]] : []),
   ...posts.map((p) => [p.url, p.updated || p.date, "0.6"]),
 ];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

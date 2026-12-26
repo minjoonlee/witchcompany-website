@@ -325,6 +325,8 @@ a.card:hover img{transform:scale(1.05)}
 .ft-top img{height:14px;width:auto;filter:invert(1)}
 .ft-top nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:600;font-size:12.5px;letter-spacing:.08em;color:#fff}
 .ft-top nav a:hover{opacity:.6}
+@media (min-width:861px){.ft-top nav:not(.ft-site){gap:8px 16px}}
+@media (min-width:861px){.figures dd{text-wrap:balance}}
 .ft dl{margin-top:26px;display:flex;flex-direction:column;gap:6px}
 .ft dl>div{display:flex;gap:16px}
 .ft dt{flex:0 0 116px;color:rgba(255,255,255,.35)}
